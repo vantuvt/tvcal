@@ -44,7 +44,7 @@ function merged(brandKey, id) {
   }
   return m;
 }
-const BRAND_KEYS = ['samsung', 'lg', 'sony', 'tcl', 'hisense'].filter(k => BRANDS[k]);
+const BRAND_KEYS = ['samsung', 'lg', 'sony', 'tcl', 'hisense', 'sharp'].filter(k => BRANDS[k]);
 for (const k of Object.keys(BRANDS)) if (!BRAND_KEYS.includes(k)) BRAND_KEYS.push(k);
 const ALL_KEYS = [...BRAND_KEYS, 'other'];
 const brandName = k => (k === 'other' ? 'Another brand' : BRANDS[k].name);
@@ -172,7 +172,7 @@ const NAMES = {
   gamma: k => { const i = merged(k, 'mode').checklist.find(([t]) => /^Gamma/i.test(t)); if (!i) return ''; const t = plain(i[0]).replace(/^Gamma:\s*/i, ''); return t.charAt(0).toUpperCase() + t.slice(1); },
   motion: k => { const i = merged(k, 'mode').checklist[1]; return plain(i[0]); },
   dimming: k => { const m = String(BRANDS[k].dimmingHelp || '').match(/<summary>About (.*?)<\/summary>/); return m ? plain(m[1]).replace(/\s*\(local dimming\)$/, '') : 'Local dimming'; },
-  tonemap: k => { const t = merged(k, 'hdrhigh'); return t.record || ''; },
+  tonemap: k => BRANDS[k].tonemapName || merged(k, 'hdrhigh').record || '',
 };
 function namesGrid(kind) {
   return `<ul class="grid names" style="--min: 200px; list-style: none; padding: 0; margin: 0 0 40px; gap: 10px">

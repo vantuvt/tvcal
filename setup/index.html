@@ -754,6 +754,57 @@ BRANDS.hisense = brandFrom({
   light: 'Backlight', lightNote: 'On most Hisense TVs, Backlight is the light output.'
 });
 
+BRANDS.sharp = brandFrom({
+  name: 'Sharp',
+  note: 'Sharp TVs run Google TV (AQUOS models) or Roku TV, and the menus differ between them. Where they do, the Google TV name comes first and the Roku TV name second. Sharp TVs with Xumo, or older models, use similar names: look for the closest one.',
+  update: 'Settings → System → About → System update on Google TV models, or Settings → System → System update → Check now on Roku TV models',
+  menu: 'the TOOLS button → TV options → Picture (Google TV), or the ✱ button → Picture settings (Roku TV)',
+  modeItems: [
+    ['Picture Mode: Movie', 'Google TV: TV options → Picture → Picture Mode. Roku TV: ✱ → Picture settings → Picture mode. Avoid Eco (Google TV) and Low Power (Roku TV), which limit the backlight.'],
+    ['Motion Enhancement or Action smoothing: Off', 'Google TV: Picture → Advanced Settings → Motion Enhancement. Roku TV: Picture settings → Expert settings → Action smoothing (LED action clarity, if your model has it, is a personal choice; leave it off if unsure).'],
+    ['Auto Brightness and Light sense: Off', 'Google TV: Auto Brightness is in Picture; Light sense is in Advanced Settings. Roku TV: set TV brightness to a fixed level rather than Auto, if your model offers it.'],
+    ['Color Space: Auto', 'Google TV: Advanced Settings → Color Space. Roku TV: Expert settings → Color space → Auto (Recommended).'],
+    ['Saturation (or Color) and Hue (or Tint): default; dynamic options Off', 'Google TV: turn off Adaptive Luma Control and Blue Stretch. Roku TV: turn off Dynamic contrast if it’s listed.'],
+    ['Gamma: Dark or 2.4 in a dark room, Middle or 2.2 in a bright one', 'Google TV: Advanced Settings → Gamma (Dark, Middle, Bright). Roku TV: Expert settings → Gamma correction (1.8 to 2.4).'],
+    ['Noise reduction: Off', 'Google TV: DNR and MPEG NR in Advanced Settings. Roku TV: Expert settings → Noise reduction. Low is fine for an old, grainy source.'],
+  ],
+  modeWhere: '<p><b>Google TV:</b> press <b>TOOLS</b> on the remote → <b>TV options</b> → <b>Picture</b>. The detailed controls are under <b>Advanced Settings</b>.</p><p><b>Roku TV:</b> start playing something, press <b>✱</b> on the remote → <b>Picture settings</b>. The detailed controls are under <b>Customize picture</b> → <b>Expert settings</b> (on Roku OS 12.5 and later; older models list them under Advanced picture settings).</p><p>Both keep separate settings for HDR content, so the HDR steps later will check those.</p>',
+  tempPh: 'Warm',
+  tempWhere: '<p><b>Color Temperature</b>: Google TV in Picture → Advanced Settings (User, Cool, Standard, Warm); Roku TV in Expert settings → Color temperature → Preset (Cool, Normal, Warm).</p>',
+  tempSet: { do: 'Set Color Temperature to Warm', sub: 'Flick to Standard (or Normal) and Cool to see the difference on the white and greys, then come back.' },
+  tempCooler: { do: 'Try Standard (or Normal)', sub: 'It’s one step cooler. Wait a moment and look again; most viewers end up back on Warm.' },
+  fitPh: 'Screen Automatic',
+  fitFix: { do: 'Change the picture size', sub: 'Google TV: TOOLS → TV options → Screen → Automatic, or Unscaled if the edges are still cut off. Roku TV: ✱ → Picture settings → Picture size → Auto, or Direct if your model offers it.' },
+  blk: 'Brightness', blkTitle: 'Brightness',
+  blkWhere: '<p>On Sharp, <b>Backlight</b> sets how bright the whole screen is, and <b>Brightness</b> sets the black level: use <b>Brightness</b> for this step and set Backlight for comfort. Both are in the main picture menu (Google TV: TV options → Picture; Roku TV: Picture settings → Customize picture).</p>',
+  blkStuck: 'Not changing? Make sure you’re adjusting Brightness, not Backlight. If box B never appears, see “About Local Dimming” below.',
+  dim: 'Local Dimming', dimExtra: 'Sharp OLED TVs don’t have this, so it only applies to LCD models (including Mini LED and XLED). On Google TV models it’s in Picture → Advanced Settings; on Roku TV models in Expert settings.',
+  contrastWhere: '<p><b>Contrast</b> is in the main picture menu. On Google TV models, turn off <b>Adaptive Luma Control</b> as well; on Roku TV models, <b>Dynamic contrast</b>.</p>',
+  sharpWhere: '<p><b>Sharpness</b> is in the main picture menu. On Google TV models, turn off <b>AISR</b> (AI Super Resolution) in Advanced Settings too.</p>',
+  hdrPh: 'Movie',
+  hdrHdmi: 'set that port to its full HDMI 2.0 or 2.1 mode (Google TV: HDMI EDID Version → EDID 2.0 or Auto EDID, under Settings → Channels &amp; Input → Inputs; Roku TV: Settings → TV inputs → that HDMI port → HDMI mode → Auto)',
+  hdrModeDo: 'Choose Movie (Google TV) or HDR10 Dark (Roku TV) for HDR', hdrModeSub: 'Sharp keeps separate HDR picture settings. Check that Adaptive Luma Control or Dynamic contrast is off here too.',
+  hdrBlkNote: 'For HDR, set Backlight to its maximum.',
+  tm: 'Local Dimming', tmDo: 'Check Backlight and Local Dimming', tmSub: '', tmWhere: '',
+  hdmi: 'For anything plugged in by HDMI: set the device’s output range to Auto. On Google TV models, set HDMI RGB Range to Auto too (Picture → Advanced Settings). A mismatch crushes or washes out blacks.',
+  motion: 'Motion Enhancement or Action smoothing Off plays films as they were shot. If slow camera pans look jerky to you, try the lowest setting.',
+  game: 'Turn on Game Mode for the console’s input (Google TV: Advanced Settings; Roku TV: Picture settings), and ALLM on Google TV models, then run the console’s own HDR calibration screen.',
+  copy: 'Roku TV: Picture settings → Customize picture → Apply settings to all inputs. Google TV: repeat the values from your summary on each input you use.',
+  light: 'Backlight', lightNote: 'On Sharp, Backlight is the light output.'
+});
+// Sharp TVs have no tone mapping control, so the highlights step checks the
+// settings that do affect HDR highlights instead.
+BRANDS.sharp.steps.hdrhigh = {
+  record: 'Local Dimming (HDR)', ph: 'High',
+  where: '<p>Sharp TVs don’t have a separate tone mapping setting: the TV handles it. What affects highlights is <b>Backlight</b> (set it to its maximum for HDR) and, on LCD models, <b>Local Dimming</b>. Leave <b>Contrast</b> at the HDR mode’s default.</p>',
+  flow: {
+    tm: { do: 'Set Backlight to maximum and Local Dimming to High', sub: 'Google TV: Picture and Picture → Advanced Settings. Roku TV: Customize picture and Expert settings. OLED models have no Local Dimming; just check Backlight. Then look at the boxes again.' },
+    limit: { do: 'That’s a limit of your TV.', text: 'Many TVs can’t separate the very brightest highlights, and Sharp TVs handle tone mapping themselves. Keep Backlight at maximum and move on.' }
+  }
+};
+// For the site's Learn article: what this brand calls tone mapping.
+BRANDS.sharp.tonemapName = 'No separate setting: the TV does it';
+
 const STEPS = [
   /* The hub is the home screen: chapter cards, plus the settings summary. */
   { id: 'hub', title: 'TV Picture Setup', pattern: null, hub: true },
