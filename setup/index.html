@@ -1689,7 +1689,12 @@ window['__onGCastApiAvailable'] = function (available) {
     });
   };
   const CS = cast.framework.CastState;
+  // The Connect button is never hidden: Chrome can find the TV even when the
+  // page's local-network permission reads "prompt", and on a computer Chrome
+  // only looks for devices once its own picker opens, so the button is always
+  // the way in. The permission step is extra help, shown only while no TV is found.
   const onCastState = st => {
+    connectBtn.style.display = '';
     connectBtn.textContent = st === CS.CONNECTED ? 'Disconnect from TV' : 'Connect to TV';
     connectBtn.classList.toggle('primary', st !== CS.CONNECTED);
     if (st === CS.NO_DEVICES_AVAILABLE) { castStatus('Looking for your TV… none found yet.'); help.style.display = 'block'; showLna(); }
@@ -1709,10 +1714,8 @@ window['__onGCastApiAvailable'] = function (available) {
   });
   onCastState(ctx.getCastState());
   lnaState().then(st => {
-    if (st === 'prompt' || st === 'denied') {
-      connectBtn.style.display = 'none';
-      lnaBtn.classList.add('primary');
-      showLna().then(() => { castStatus('First, let this page find your TV.'); help.style.display = 'none'; });
+    if ((st === 'prompt' || st === 'denied') && ctx.getCastState() === CS.NO_DEVICES_AVAILABLE) {
+      showLna().then(() => { if (ctx.getCastState() === CS.NO_DEVICES_AVAILABLE) castStatus('No TV found yet. Let this page find your TV, or tap “Connect to TV”.'); });
     }
   });
 };
