@@ -130,12 +130,14 @@ The first setup screen asks for the TV brand; the model is optional and entered 
 overrides for any part of a step (wording, checklist items, flow nodes, summary
 labels); anything not overridden falls back to the generic text in `STEPS`.
 Currently, in the order the picker shows them (alphabetical, with the generic
-option last): **Hisense**, **LG**, **Samsung**, **Sony**, **TCL** and **Another brand**
-(generic wording). TCL is written out in full; the other four are built with
+option last): **Hisense**, **LG**, **Samsung**, **Sharp**, **Sony**, **TCL** and **Another brand**
+(generic wording). TCL is written out in full; the other five are built with
 `brandFrom()` from a short description of each brand's menus. Key differences:
 the black-level control is Shadow Detail (Samsung 2022+), Screen Brightness (LG),
 Black level (Sony), Black Level (TCL) or Brightness (Hisense with a separate
-Backlight). Where a name couldn't be confirmed, the wording stays general.
+Backlight, and Sharp). Sharp covers its Google TV and Roku TV models in one
+guide, naming both where they differ, and has no tone mapping control, so its
+HDR highlights step checks Backlight and Local Dimming instead. Where a name couldn't be confirmed, the wording stays general.
 Only add a brand once its menu names are checked against the manufacturer's docs.
 
 ## Hosting (GitHub Pages, ~5 minutes)
